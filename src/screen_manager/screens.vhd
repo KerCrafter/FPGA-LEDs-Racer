@@ -77,6 +77,12 @@ begin
       blue_pos => blue_cur_pos,
       green_pos => green_cur_pos,
       yellow_pos => yellow_cur_pos,
+
+      green_ready_to_play => green_ready_to_play,
+      blue_ready_to_play => blue_ready_to_play,
+      red_ready_to_play => red_ready_to_play,
+      yellow_ready_to_play => yellow_ready_to_play,
+
       
       led_number => current_led,
 

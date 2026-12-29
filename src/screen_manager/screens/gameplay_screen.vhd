@@ -14,6 +14,11 @@ entity gameplay_screen is
     blue_pos : in integer range 0 to max_pos-1;
     green_pos : in integer range 0 to max_pos-1;
     yellow_pos : in integer range 0 to max_pos-1;
+
+    green_ready_to_play : in std_logic;
+    red_ready_to_play : in std_logic;
+    blue_ready_to_play : in std_logic;
+    yellow_ready_to_play : in std_logic;
     
     led_number : in integer range 0 to max_pos-1;
 
@@ -60,7 +65,7 @@ begin
       o_led_blue_intensity => o_blue_intensity
     );
 
-  process(led_number, red_pos, blue_pos, green_pos, yellow_pos)
+  process(led_number, red_pos, red_ready_to_play, blue_pos, blue_ready_to_play, green_pos, green_ready_to_play, yellow_pos, yellow_ready_to_play)
     variable players_into_the_led : std_logic_vector(3 downto 0);
     
     procedure set_GRB (green_intensity_i: integer range 0 to 255; red_intensity_i: integer range 0 to 255; blue_intensity_i: integer range 0 to 255) is
@@ -100,7 +105,7 @@ begin
       set_GRB(5, 5, 0);
     end procedure;
   begin
-    players_into_the_led := bool_to_logic(green_pos = led_number) & bool_to_logic(red_pos = led_number) & bool_to_logic(blue_pos = led_number) & bool_to_logic(yellow_pos = led_number);
+    players_into_the_led := (bool_to_logic(green_pos = led_number) and green_ready_to_play) & (bool_to_logic(red_pos = led_number) and red_ready_to_play) & (bool_to_logic(blue_pos = led_number) and blue_ready_to_play) & (bool_to_logic(yellow_pos = led_number) and yellow_ready_to_play);
 
     case players_into_the_led is
       when "0000" =>

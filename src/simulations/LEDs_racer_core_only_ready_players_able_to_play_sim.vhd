@@ -31,6 +31,11 @@ begin
 
     player_press_his_button_during(20 ns, SUT.clk, SUT.players_commands.blue);
 
+    generate_clk_edges(
+      count => 1,
+      clk => SUT.clk
+    );
+
     assert_LED_should_be_white(SUT, SUT.current_led, test_status, 0);
     assert_LED_should_lightoff(SUT, SUT.current_led, test_status, 1);
 
